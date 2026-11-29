@@ -42,8 +42,8 @@ def windows_bundle(bepinex_zip, doorstop_source_zip):
 
 
 def build(game_dir, bepinex_dir, revision, output_dir, *, bepinex_zip=None, doorstop_source_zip=None):
-    if not re.fullmatch(r"v[1-9][0-9]*", revision):
-        raise ValueError("Версия выпуска должна быть v2, v3 и т. д.")
+    if not re.fullmatch(r"v[1-9][0-9]*(?:\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*))?", revision):
+        raise ValueError("Укажите версию выпуска в формате v3 или v3.0.1")
     game_dir = game_dir.resolve(strict=True)
     if output_dir.resolve().is_relative_to(game_dir):
         raise ValueError("Папка выпуска должна быть вне установки Steam")

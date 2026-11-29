@@ -17,7 +17,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.TextCore.LowLevel;
 
 [BepInProcess("AThousandCloys.exe")]
-[BepInPlugin(PluginId, "A Thousand Cloys Russian Translation", "3.0.0")]
+[BepInPlugin(PluginId, "A Thousand Cloys Russian Translation", "3.0.1")]
 public sealed class RussianTranslation : BaseUnityPlugin
 {
     private const string PluginId = "com.acrom7.atc.russian";
@@ -216,7 +216,8 @@ public sealed class RussianTranslation : BaseUnityPlugin
         if (!source)
             return null;
 
-        var font = TMP_FontAsset.CreateFontAsset(source, 32, 14, GlyphRenderMode.SDF32, 1024, 1024, AtlasPopulationMode.Dynamic, false);
+        // Cyrillic glyphs are generated on the main thread during startup.
+        var font = TMP_FontAsset.CreateFontAsset(source, 32, 14, GlyphRenderMode.SDFAA, 1024, 1024, AtlasPopulationMode.Dynamic, false);
         if (!font)
             return null;
 
